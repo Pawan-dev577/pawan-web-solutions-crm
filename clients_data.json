@@ -3,6 +3,11 @@
         "name": "CarePlus Clinic",
         "business_type": "Clinic",
         "price": 5000,
-        "status": "Pending"
+        "status": "Paid"
+    },
+    {
+        "name": "Royal Fitness",
+        "fee": 8000,
+        "status": "Paid"
     }
 ]
