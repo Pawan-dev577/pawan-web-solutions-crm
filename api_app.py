@@ -1,62 +1,92 @@
-import json
-import os
+import sqlite3
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 app = FastAPI()
-DATA_FILE = "clients_data.json"
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+DB_NAME = "pawan_crm.db"
+cache = {}
 
 class ClientSchema(BaseModel):
     name: str
     fee: int
     status: str = "Pending"
 
-def load_clients():
-    if not os.path.exists(DATA_FILE):
-        return []
-    with open(DATA_FILE, "r") as f:
-        return json.load(f)
+def init_db():
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS crm_clients (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT UNIQUE NOT NULL,
+            fee INTEGER NOT NULL,
+            status TEXT DEFAULT 'Pending'
+        )
+    """)
+    conn.commit()
+    conn.close()
 
-def save_clients(clients):
-    with open(DATA_FILE, "w") as f:
-        json.dump(clients, f, indent=4)
+init_db()
 
 @app.get("/")
-def home():
-    return {"agency": "Pawan Web Solutions", "status": "Real JSON CRM API Live!"}
+async def home():
+    return FileResponse("index.html")
 
 @app.get("/clients")
-def get_clients():
-    return load_clients()
+async def get_clients():
+    if "all_clients" in cache:
+        print("⚡ [CACHE HIT] RAM se clients bheje gaye!")
+        return cache["all_clients"]
+
+    print("🐢 [CACHE MISS] SQLite Database se data nikala gaya...")
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute("SELECT name, fee, status FROM crm_clients")
+    rows = cursor.fetchall()
+    conn.close()
+
+    clients_list = [{"name": r[0], "fee": r[1], "status": r[2]} for r in rows]
+    cache["all_clients"] = clients_list
+    return clients_list
 
 @app.post("/clients")
-def add_client(client: ClientSchema):
-    clients = load_clients()
-    new_entry = {
-        "name": client.name,
-        "fee": client.fee,
-        "status": client.status
-    }
-    clients.append(new_entry)
-    save_clients(clients)
-    return {"message": f"{client.name} successfully saved!", "client": new_entry}
-    # 1. किसी क्लाइंट का स्टेटस अपडेट करने के लिए (PUT)
-@app.put("/clients/{client_name}")
-def update_status(client_name: str, new_status: str):
-    clients = load_clients()
-    for c in clients:
-        if c["name"].lower() == client_name.lower():
-            c["status"] = new_status
-            save_clients(clients)
-            return {"message": f"{c['name']} ka status '{new_status}' ho gaya!", "client": c}
-    return {"error": "Client nahi mila!"}
+async def add_client(client: ClientSchema):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT OR REPLACE INTO crm_clients (name, fee, status) VALUES (?, ?, ?)",
+        (client.name, client.fee, client.status)
+    )
+    conn.commit()
+    conn.close()
+    cache.clear()
+    return {"message": f"{client.name} saved in SQLite!"}
 
-# 2. किसी क्लाइंट को डिलीट करने के लिए (DELETE)
-@app.delete("/clients/{client_name}")
-def delete_client(client_name: str):
-    clients = load_clients()
-    updated_list = [c for c in clients if c["name"].lower() != client_name.lower()]
-    if len(updated_list) == len(clients):
-        return {"error": "Client nahi mila!"}
-    save_clients(updated_list)
-    return {"message": f"{client_name} ko CRM se hata diya gaya!"}
+@app.put("/clients/{name}")
+async def mark_paid(name: str, new_status: str = "Paid"):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute("UPDATE crm_clients SET status = ? WHERE name = ?", (new_status, name))
+    conn.commit()
+    conn.close()
+    cache.clear()
+    return {"message": f"{name} updated to {new_status}!"}
+
+@app.delete("/clients/{name}")
+async def delete_client(name: str):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM crm_clients WHERE name = ?", (name,))
+    conn.commit()
+    conn.close()
+    cache.clear()
+    return {"message": f"{name} deleted from SQLite!"}

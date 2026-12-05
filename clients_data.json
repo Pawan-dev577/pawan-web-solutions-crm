@@ -9,5 +9,10 @@
         "name": "Royal Fitness",
         "fee": 8000,
         "status": "Paid"
+    },
+    {
+        "name": "Alwar Dental",
+        "fee": 6000,
+        "status": "Paid"
     }
 ]

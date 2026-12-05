@@ -1,324 +1,118 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pawan Web Solutions | Professional Website Design Agency</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { background-color: #f8fafc; color: #0f172a; line-height: 1.6; }
-
-    /* Navbar */
-    nav {
-      background: #0f172a;
-      color: white;
-      padding: 16px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    nav h2 { font-size: 20px; color: #38bdf8; }
-    nav a {
-      background: #16a34a;
-      color: white;
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: white;
-      text-align: center;
-      padding: 70px 20px;
-    }
-    .hero h1 { font-size: 34px; margin-bottom: 14px; }
-    .hero p { max-width: 650px; margin: 0 auto 25px; color: #cbd5e1; font-size: 17px; }
-    .hero-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn-primary {
-      background: #0284c7;
-      color: white;
-      padding: 12px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .btn-whatsapp {
-      background: #16a34a;
-      color: white;
-      padding: 12px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    /* Sections */
-    section { padding: 55px 6%; max-width: 1150px; margin: auto; }
-    .section-title { text-align: center; font-size: 28px; margin-bottom: 10px; }
-    .section-sub { text-align: center; color: #475569; margin-bottom: 35px; }
-
-    /* Grid Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .badge {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 4px 10px;
-      border-radius: 20px;
-      margin-bottom: 10px;
-      width: fit-content;
-    }
-    .card h3 { font-size: 20px; margin-bottom: 8px; }
-    .card p { color: #475569; font-size: 14px; margin-bottom: 18px; }
-    .card-actions { display: flex; gap: 10px; }
-    .btn-demo {
-      flex: 1;
-      text-align: center;
-      background: #0f172a;
-      color: white;
-      padding: 10px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-    }
-    .btn-order {
-      flex: 1;
-      text-align: center;
-      background: #16a34a;
-      color: white;
-      padding: 10px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    /* Pricing */
-    .price { font-size: 28px; font-weight: bold; color: #0284c7; margin: 10px 0; }
-    .features { list-style: none; margin-bottom: 20px; font-size: 14px; color: #334155; }
-    .features li { margin-bottom: 8px; }
-
-    /* Contact Form */
-    .form-box {
-      background: white;
-      max-width: 480px;
-      margin: auto;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-      border: 1px solid #e2e8f0;
-    }
-    .form-box label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 14px; }
-    .form-box input, .form-box select {
-        width: 100%;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 15px;
-    }
-    .form-box button {
-      width: 100%;
-      margin-top: 18px;
-      padding: 12px;
-      background: #16a34a;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    footer {
-      background: #0f172a;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 25px 15px;
-      margin-top: 40px;
-      font-size: 14px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>Pawan Web Solutions - CRM</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #f8fafc; padding: 30px; }
+        .container { max-width: 850px; margin: auto; }
+        h1 { color: #38bdf8; }
+        .card { background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .form-row { display: flex; gap: 10px; }
+        input, select, button { padding: 10px; border-radius: 8px; border: 1px solid #334155; font-size: 15px; }
+        input, select { background: #0f172a; color: #fff; flex: 1; }
+        button.add-btn { background: #0284c7; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #334155; }
+        th { color: #38bdf8; }
+        .badge-paid { background: #16a34a; padding: 4px 10px; border-radius: 20px; font-size: 13px; }
+        .badge-pending { background: #d97706; padding: 4px 10px; border-radius: 20px; font-size: 13px; }
+        .action-btn { padding: 6px 10px; border: none; border-radius: 6px; cursor: pointer; margin-right: 5px; }
+        .pay-btn { background: #22c55e; color: #052e16; font-weight: bold; }
+        .del-btn { background: #ef4444; color: #fff; }
+    </style>
 </head>
 <body>
+<div class="container">
+    <h1>🚀 Pawan Web Solutions</h1>
+    <p style="color:#94a3b8">Full-Stack Client CRM (Connected to FastAPI Backend)</p>
 
-  <!-- Navbar -->
-  <nav>
-    <h2>🚀 Pawan Web Solutions</h2>
-    <a href="https://wa.me/918824403597?text=नमस्ते%20Pawan,%20मुझे%20अपने%20बिज़नेस%20के%20लिए%20वेबसाइट%20बनवानी%20है।" target="_blank">📲 WhatsApp करें</a>
-  </nav>
-
-  <!-- Hero Section -->
-  <div class="hero">
-    <h1>अपने बिज़नेस को ऑनलाइन लाएं, नए ग्राहक पाएं</h1>
-    <p>हम Clinics, Doctors, Gyms, Coaching Institutes, Restaurants, Hotels और लोकल बिज़नेस के लिए तेज़, मोबाइल-फ़्रेंडली और WhatsApp Booking वाली प्रोफ़ेशनल वेबसाइट बनाते हैं।</p>
-    <div class="hero-btns">
-      <a href="#demos" class="btn-primary">👀 हमारे लाइव डेमो देखें</a>
-      <a href="#order" class="btn-whatsapp">📲 अपनी वेबसाइट बुक करें</a>
+    <div class="card">
+        <h3>+ Naya Client Jodein</h3>
+        <div class="form-row">
+            <input type="text" id="clientName" placeholder="Client Name">
+            <input type="number" id="clientFee" placeholder="Fee (e.g. 7000)">
+            <select id="clientStatus">
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+            </select>
+            <button type="button" class="add-btn" onclick="addClient()">Add Client</button>
+        </div>
     </div>
-  </div>
 
-  <!-- Live Portfolio Section -->
-  <section id="demos">
-    <h2 class="section-title">हमारे लाइव डेमो प्रोजेक्ट्स (Live Demos)</h2>
-    <p class="section-sub">नीचे दिए गए बटन दबाकर हमारे द्वारा बनाई गई असली वेबसाइट्स को लाइव चलाकर देखें</p>
-
-    <div class="grid">
-      <!-- Demo 1 -->
-      <div class="card">
-        <div>
-          <span class="badge">React Web App</span>
-          <h3>🏥 CarePlus Clinic (Live Booking)</h3>
-          <p>मरीज़ों के लिए सीधे नाम, बीमारी और तारीख़ चुनकर WhatsApp पर अपॉइंटमेंट बुक करने वाली आधुनिक वेबसाइट।</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://glittery-lamington-4b1d6b.netlify.app" target="_blank" class="btn-demo">🌐 Live Demo</a>
-          <a href="https://wa.me/918824403597?text=नमस्ते%20Pawan,%20मुझे%20CarePlus%20Clinic%20जैसी%20वेबसाइट%20बनवानी%20है।" target="_blank" class="btn-order">ऑर्डर करें</a>
-        </div>
-      </div>
-
-      <!-- Demo 2 -->
-      <div class="card">
-        <div>
-          <span class="badge">Healthcare & Dental</span>
-          <h3>🦷 Dental & Health Care Clinic</h3>
-          <p>डेंटल क्लिनिक और डॉक्टरों के लिए साफ़-सुथरा डिज़ाइन, ट्रीटमेंट लिस्ट और आसान संपर्क फ़ीचर।</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://dancing-mooncake-a1f87c.netlify.app" target="_blank" class="btn-demo">🌐 Live Demo</a>
-          <a href="https://wa.me/918824403597?text=नमस्ते%20Pawan,%20मुझे%20Dental%20Clinic%20जैसी%20वेबसाइट%20बनवानी%20है।" target="_blank" class="btn-order">ऑर्डर करें</a>
-        </div>
-      </div>
-
-      <!-- Demo 3 -->
-      <div class="card">
-        <div>
-          <span class="badge">Fitness & Gym</span>
-          <h3>💪 Pro Fitness & Gym Website</h3>
-          <p>जिम और फ़िटनेस सेंटर के लिए आकर्षक डार्क थीम, मेंबरशिप प्लान और फ्री ट्रायल बुकिंग सिस्टम।</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://sparkly-taiyaki-4097d8.netlify.app" target="_blank" class="btn-demo">🌐 Live Demo</a>
-          <a href="https://wa.me/918824403597?text=नमस्ते%20Pawan,%20मुझे%20Gym%20जैसी%20वेबसाइट%20बनवानी%20है।" target="_blank" class="btn-order">ऑर्डर करें</a>
-        </div>
-      </div>
-      <!-- Demo 4 -->
-      <div class="card">
-        <div>
-          <span class="badge">Restaurant & Hotel</span>
-          <h3>🍽 Spice & Aroma — Fine Dining</h3>
-          <p>रेस्टोरेंट और होटल के लिए प्रीमियम डिजिटल मेन्यू, शेफ़ स्पेशल और डायरेक्ट WhatsApp टेबल बुकिंग वेबसाइट।</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://glistening-kitten-f7396d.netlify.app" target="_blank" class="btn-demo">🌐 Live Demo</a>
-          <a href="https://wa.me/918824403597?text=नमस्ते%20Pawan,%20मुझे%20Spice%20%26%20Aroma%20जैसी%20रेस्टोरेंट%20वेबसाइट%20बनवानी%20है!" target="_blank" class="btn-order">ऑर्डर करें</a>
-        </div>
-      </div>
+    <div class="card">
+        <h3>📋 Live Clients List</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Client Name</th>
+                    <th>Fee (₹)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="clientsTable"></tbody>
+        </table>
     </div>
-  </section>
+</div>
 
-  <!-- Pricing Section -->
-  <section style="background: #f1f5f9; border-radius: 16px;">
-    <h2 class="section-title">किफ़ायती वेबसाइट पैकेज</h2>
-    <p class="section-sub">कोई छिपा हुआ चार्ज नहीं — 3 दिन में आपकी वेबसाइट लाइव!</p>
+<script>
+    async function fetchClients() {
+        const res = await fetch("/clients");
+        const clients = await res.json();
+        const table = document.getElementById("clientsTable");
+        table.innerHTML = "";
 
-    <div class="grid">
-      <div class="card">
-        <div>
-          <span class="badge">Starter Plan</span>
-          <h3>बेसिक बिज़नेस वेबसाइट</h3>
-          <div class="price">₹2,999</div>
-          <ul class="features">
-            <li>✅ 1 पेज प्रोफ़ेशनल डिज़ाइन</li>
-            <li>✅ मोबाइल और कंप्यूटर पर फ़िट</li>
-            <li>✅ Direct WhatsApp & Call बटन</li>
-            <li>✅ Google Map लोकेशन लिंक</li>
-          </ul>
-        </div>
-        <a href="https://wa.me/918824403597?text=नमस्ते%20Pawan,%20मुझे%20₹2,999%20वाला%20Starter%20Plan%20चाहिए।" target="_blank" class="btn-order">यह प्लान चुनें</a>
-      </div>
+        clients.forEach(function(c) {
+            const amount = c.fee ||  c.price ||  0;
+            const badge = c.status === "Paid" ? "badge-paid" : "badge-pending";
+            const payBtn = c.status !== "Paid" ? '<button type="button" class="action-btn pay-btn" onclick="markPaid(\'' + c.name + '\')">Mark Paid</button>' : "";
 
-      <div class="card" style="border: 2px solid #0284c7;">
-        <div>
-          <span class="badge" style="background:#0284c7; color:white;">Most Popular</span>
-          <h3>प्रो बुकिंग वेबसाइट (React)</h3>
-          <div class="price">₹4,999</div>
-          <ul class="features">
-            <li>✅ Live WhatsApp Appointment Form</li>
-            <li>✅ सभी सर्विस और फीस कार्ड्स</li>
-            <li>✅ सुपर-फ़ास्ट आधुनिक तकनीक</li>
-            <li>✅ 1 महीने तक फ्री सपोर्ट व बदलाव</li>
-          </ul>
-        </div>
-        <a href="https://wa.me/918824403597?text=नमस्ते%20Pawan,%20मुझे%20₹4,999%20वाला%20Pro%20Booking%20Plan%20चाहिए।" target="_blank" class="btn-order">यह प्लान चुनें</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Order Form -->
-  <section id="order">
-    <h2 class="section-title">अभी अपनी वेबसाइट बुक करें</h2>
-    <p class="section-sub">डिटेल भरें — हम तुरंत WhatsApp पर आपसे संपर्क करेंगे</p>
-
-    <div class="form-box">
-      <form onsubmit="sendOrder(event)">
-        <label>आपका नाम:</label>
-        <input type="text" id="clientName" placeholder="जैसे: डॉ. अमित शर्मा" required />
-
-        <label>आपके बिज़नेस का नाम:</label>
-        <input type="text" id="businessName" placeholder="जैसे: शर्मा डेंटल क्लिनिक" required />
-
-        <label>किस तरह की वेबसाइट चाहिए:</label>
-        <select id="siteType">
-          <option>Clinic / Doctor Website</option>
-          <option>Gym / Fitness Center Website</option>
-          <option>Coaching / Institute Website</option>
-          <option>Restaurant / Hotel Websites</option>
-          <option>Shop / Local Business Website</option>
-        </select>
-
-        <button type="submit">📲 WhatsApp पर डिटेल भेजें</button>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    <p><strong>Pawan Web Solutions</strong> | 📞 +91 88244-03597</p>
-    <p style="margin-top:6px; font-size:13px;">© 2026 Pawan Web Solutions. All Rights Reserved.</p>
-  </footer>
-
-  <script>
-    function sendOrder(e) {
-      e.preventDefault();
-      var name = document.getElementById("clientName").value;
-      var biz = document.getElementById("businessName").value;
-      var type = document.getElementById("siteType").value;
-      var msg = "नमस्ते Pawan, मुझे नई वेबसाइट बनवानी है:%0Aनाम: " + name + "%0Aबिज़नेस: " + biz + "%0Aकैटेगरी: " + type;
-      window.open("https://wa.me/918824403597?text=" + msg, "_blank");
+            table.innerHTML +=
+                '<tr>' +
+                    '<td><strong>' + c.name + '</strong></td>' +
+                    '<td>₹' + amount + '</td>' +
+                    '<td><span class="' + badge + '">' + c.status + '</span></td>' +
+                    '<td>' +
+                        payBtn +
+                        '<button type="button" class="action-btn del-btn" onclick="deleteClient(\'' + c.name + '\')">Delete</button>' +
+                    '</td>' +
+                '</tr>';
+            ;
+        });
     }
-  </script>
 
+    async function addClient() {
+        const name = document.getElementById("clientName").value;
+        const fee = parseInt(document.getElementById("clientFee").value);
+        const status = document.getElementById("clientStatus").value;
+
+        if (!name || !fee) {
+            alert("Naam aur Fee dono bharo bhai!");
+            return;
+        }
+        await fetch("/clients", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: name, fee: fee, status: status })
+        });
+
+        document.getElementById("clientName").value = "";
+        document.getElementById("clientFee").value = "";
+        fetchClients();
+    }
+
+    async function markPaid(name) {
+        await fetch("/clients/" + encodeURIComponent(name) + "?new_status=Paid", { method: "PUT" });
+        fetchClients();
+    }
+
+    async function deleteClient(name) {
+        await fetch("/clients/" + encodeURIComponent(name), { method: "DELETE" });
+        fetchClients();
+    }
+
+    fetchClients();
+</script>
 </body>
 </html>
